@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارگاه کوچک هوش مصنوعی | تمرین‌های جلسه دوم</title>
+<style>
+:root{--ink:#20312f;--muted:#647571;--brand:#0f766e;--brand2:#14b8a6;--bg:#f3f8f6;--card:#fff;--line:#dce9e5;--soft:#e8f5f1;--gold:#fff6df}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef8f5,#f8fafc 55%,#f2f6ff);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}
+.wrap{max-width:920px;margin:0 auto;padding:28px 16px 56px}
+header{background:linear-gradient(120deg,#0f766e,#155e75);color:white;border-radius:24px;padding:28px 26px;margin-bottom:20px;box-shadow:0 12px 30px #0f766e22}
+header .tag{display:inline-block;background:#ffffff24;border:1px solid #ffffff55;border-radius:999px;padding:2px 12px;font-size:13px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.5;margin:12px 0 4px}
+header p{margin:4px 0;color:#e6fffa}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#e6fffa}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 7px 22px #193d3210}
+h2{font-size:21px;margin:0 0 6px;color:#115e59}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 16px}
+.name-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
+input[type=text],textarea,select{width:100%;border:1px solid #cbdcd6;border-radius:11px;padding:11px 12px;font:inherit;background:#fbfefd;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px #14b8a622}
+.question{padding:14px 0;border-top:1px solid #edf2f0}
+.question:first-of-type{border-top:0}
+.qtitle{font-weight:700;margin-bottom:8px}
+.options{display:flex;gap:10px;flex-wrap:wrap}
+.option{display:flex;align-items:center;gap:7px;background:#f5faf8;border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-weight:400;cursor:pointer}
+.option input{accent-color:var(--brand);width:17px;height:17px}
+.tip{background:var(--soft);border-right:4px solid var(--brand2);padding:10px 13px;border-radius:10px;font-size:14px;margin:14px 0}
+.fruits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.fruit{background:#fbfefd;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.fruit .emoji{font-size:38px;display:block;line-height:1.5}
+.fruit b{display:block}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px;text-align:center}
+th{background:#edf7f3;color:#155e59}
+td input{min-width:80px}
+.table-wrap{overflow-x:auto}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.secondary{background:#e8f2ef;color:#155e59}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{display:none;background:var(--gold);border:1px solid #f2dfaa;padding:14px;border-radius:12px;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:620px){.name-row{grid-template-columns:1fr}.panel{padding:17px}.fruits{gap:6px}.fruit{padding:8px 4px}table{font-size:12px}th,td{padding:6px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}header{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}.actions{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">کارگاه کوچک هوش مصنوعی</span>
+  <h1>دو مأموریت برای کارآگاه‌های هوش مصنوعی 🤖</h1>
+  <p>تمرین‌های جلسه دوم: دسته‌بندی، رگرسیون و داده‌های آموزشی</p>
+  <div class="meta"><span>⏱ زمان پیشنهادی: ۱۵ تا ۲۰ دقیقه</span><span>✏️ پاسخ‌ها را با دقت کامل کن</span></div>
+</header>
+
+<section class="panel">
+  <div class="name-row">
+    <div><label for="student">نام دانش‌آموز</label><input id="student" type="text" placeholder="نامت را بنویس"></div>
+    <div><label for="date">تاریخ انجام تمرین</label><input id="date" type="text" placeholder="مثلاً ۱۴۰۵/۱۰/۱۰"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>🕵️ تمرین اول: کارآگاه هوش مصنوعی</h2>
+  <p class="subtitle">هدف: تشخیص تفاوت دسته‌بندی (Classification) و رگرسیون (Regression)</p>
+  <div class="tip">راهنما: اگر پاسخ یک مسئله یک «گروه یا برچسب» باشد، معمولاً دسته‌بندی است. اگر پاسخ یک «عدد» باشد، معمولاً رگرسیون است.</div>
+  <div id="q1">
+    <div class="question"><div class="qtitle">۱. تشخیص گربه یا سگ از روی عکس</div><div class="options"><label class="option"><input type="radio" name="q1a" value="دسته‌بندی"> دسته‌بندی</label><label class="option"><input type="radio" name="q1a" value="رگرسیون"> رگرسیون</label></div></div>
+    <div class="question"><div class="qtitle">۲. پیش‌بینی قد یک کودک در سال آینده</div><div class="options"><label class="option"><input type="radio" name="q1b" value="دسته‌بندی"> دسته‌بندی</label><label class="option"><input type="radio" name="q1b" value="رگرسیون"> رگرسیون</label></div></div>
+    <div class="question"><div class="qtitle">۳. تشخیص سیب سالم یا خراب</div><div class="options"><label class="option"><input type="radio" name="q1c" value="دسته‌بندی"> دسته‌بندی</label><label class="option"><input type="radio" name="q1c" value="رگرسیون"> رگرسیون</label></div></div>
+    <div class="question"><div class="qtitle">۴. پیش‌بینی قیمت یک ماشین</div><div class="options"><label class="option"><input type="radio" name="q1d" value="دسته‌بندی"> دسته‌بندی</label><label class="option"><input type="radio" name="q1d" value="رگرسیون"> رگرسیون</label></div></div>
+    <div class="question"><div class="qtitle">۵. تشخیص ایمیل عادی یا تبلیغاتی</div><div class="options"><label class="option"><input type="radio" name="q1e" value="دسته‌بندی"> دسته‌بندی</label><label class="option"><input type="radio" name="q1e" value="رگرسیون"> رگرسیون</label></div></div>
+  </div>
+  <div class="question"><label for="explain1">۶. با زبان خودت توضیح بده: تفاوت دسته‌بندی و رگرسیون چیست؟</label><textarea id="explain1" rows="3" placeholder="پاسخت را اینجا بنویس..."></textarea></div>
+</section>
+
+<section class="panel">
+  <h2>🍎 تمرین دوم: معلم هوش مصنوعی شو!</h2>
+  <p class="subtitle">هدف: آشنایی با مجموعه داده، ویژگی و برچسب</p>
+  <p>تصور کن می‌خواهی به یک کامپیوتر یاد بدهی سه نوع میوه را تشخیص دهد.</p>
+  <div class="fruits">
+    <div class="fruit"><span class="emoji">🍎</span><b>سیب</b><small>قرمز یا سبز، گرد</small></div>
+    <div class="fruit"><span class="emoji">🍌</span><b>موز</b><small>زرد، کشیده</small></div>
+    <div class="fruit"><span class="emoji">🍊</span><b>پرتقال</b><small>نارنجی، گرد</small></div>
+  </div>
+  <p><b>۱. جدول داده‌های آموزشی را بررسی کن.</b> در سه ردیف خالی، اطلاعات نمونه‌های جدید را وارد کن.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>نام میوه</th><th>رنگ</th><th>شکل</th><th>برچسب</th></tr></thead>
+    <tbody>
+      <tr><td>سیب</td><td>قرمز</td><td>گرد</td><td>سیب</td></tr>
+      <tr><td>موز</td><td>زرد</td><td>کشیده</td><td>موز</td></tr>
+      <tr><td>پرتقال</td><td>نارنجی</td><td>گرد</td><td>پرتقال</td></tr>
+      <tr><td>سیب</td><td>سبز</td><td>گرد</td><td>سیب</td></tr>
+      <tr><td>موز</td><td>زرد</td><td>کشیده</td><td>موز</td></tr>
+      <tr><td><input aria-label="نام میوه ردیف ششم" type="text" placeholder="نام"></td><td><input aria-label="رنگ ردیف ششم" type="text" placeholder="رنگ"></td><td><input aria-label="شکل ردیف ششم" type="text" placeholder="شکل"></td><td><input aria-label="برچسب ردیف ششم" type="text" placeholder="برچسب"></td></tr>
+      <tr><td><input aria-label="نام میوه ردیف هفتم" type="text" placeholder="نام"></td><td><input aria-label="رنگ ردیف هفتم" type="text" placeholder="رنگ"></td><td><input aria-label="شکل ردیف هفتم" type="text" placeholder="شکل"></td><td><input aria-label="برچسب ردیف هفتم" type="text" placeholder="برچسب"></td></tr>
+      <tr><td><input aria-label="نام میوه ردیف هشتم" type="text" placeholder="نام"></td><td><input aria-label="رنگ ردیف هشتم" type="text" placeholder="رنگ"></td><td><input aria-label="شکل ردیف هشتم" type="text" placeholder="شکل"></td><td><input aria-label="برچسب ردیف هشتم" type="text" placeholder="برچسب"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tip">می‌توانی نمونه‌های تازه‌ای از همین سه میوه به جدول اضافه کنی. لازم نیست همه سیب‌ها قرمز باشند؛ سیب سبز هم سیب است!</div>
+  <div class="question"><div class="qtitle">۲. در این تمرین چند دسته میوه داریم؟</div><input id="q2a" type="text" placeholder="تعداد دسته‌ها"></div>
+  <div class="question"><div class="qtitle">۳. رنگ و شکل میوه چه نامی در یادگیری ماشین دارند؟</div><input id="q2b" type="text" placeholder="پاسخت را بنویس"></div>
+  <div class="question"><div class="qtitle">۴. نام میوه چه نامی دارد؟</div><input id="q2c" type="text" placeholder="پاسخت را بنویس"></div>
+  <div class="question"><div class="qtitle">۵. اگر یک سیب سبز جدید به کامپیوتر نشان بدهیم، انتظار داریم آن را در کدام دسته قرار دهد؟ چرا؟</div><textarea id="q2d" rows="2" placeholder="پاسخت را بنویس..."></textarea></div>
+  <div class="question"><div class="qtitle">۶. چرا بهتر است از هر میوه چندین نمونه متفاوت به کامپیوتر نشان بدهیم؟</div><textarea id="q2e" rows="2" placeholder="پاسخت را بنویس..."></textarea></div>
+</section>
+
+<section class="panel">
+  <h2>🌟 پایان مأموریت</h2>
+  <p>آفرین! حالا پاسخ‌هایت را بررسی کن و برای معلمت بفرست.</p>
+  <div class="actions">
+    <button class="primary" type="button" onclick="downloadAnswers()">دانلود پاسخ‌ها به صورت فایل متنی</button>
+    <button class="secondary" type="button" onclick="window.print()">چاپ برگه تمرین</button>
+    <button class="secondary" type="button" onclick="clearAnswers()">پاک کردن پاسخ‌ها</button>
+  </div>
+  <div id="result" class="result" role="status"></div>
+  <p class="subtitle" style="margin-top:14px">توجه: پاسخ‌ها فقط در همین صفحه جمع‌آوری می‌شوند و به‌صورت خودکار برای معلم ارسال نمی‌شوند. برای تحویل، فایل پاسخ‌ها را دانلود کن و برای معلم بفرست.</p>
+</section>
+<footer>کارگاه کوچک هوش مصنوعی · تمرین‌های جلسه دوم</footer>
+</div>
+<script>
+function val(id){return document.getElementById(id)?.value?.trim() || "بدون پاسخ";}
+function radio(name){return document.querySelector('input[name="'+name+'"]:checked')?.value || "بدون پاسخ";}
+function downloadAnswers(){
+  const student=val("student"), date=val("date");
+  const questions=[
+    ["۱. تشخیص گربه یا سگ",radio("q1a")],
+    ["۲. پیش‌بینی قد کودک",radio("q1b")],
+    ["۳. تشخیص سیب سالم یا خراب",radio("q1c")],
+    ["۴. پیش‌بینی قیمت ماشین",radio("q1d")],
+    ["۵. تشخیص ایمیل عادی یا تبلیغاتی",radio("q1e")],
+    ["۶. تفاوت دسته‌بندی و رگرسیون",val("explain1")],
+    ["تمرین دوم - تعداد دسته‌ها",val("q2a")],
+    ["تمرین دوم - رنگ و شکل",val("q2b")],
+    ["تمرین دوم - نام میوه",val("q2c")],
+    ["تمرین دوم - دسته‌بندی سیب سبز",val("q2d")],
+    ["تمرین دوم - اهمیت نمونه‌های متفاوت",val("q2e")]
+  ];
+  let text="پاسخ تمرین‌های جلسه دوم هوش مصنوعی\nنام دانش‌آموز: "+student+"\nتاریخ: "+date+"\n\n";
+  questions.forEach(q=>text+=q[0]+"\n"+q[1]+"\n\n");
+  text+="جدول نمونه‌های تکمیلی:\n";
+  document.querySelectorAll("tbody tr").forEach((tr,i)=>{
+    const cells=[...tr.querySelectorAll("td")].map(td=>td.querySelector("input")?td.querySelector("input").value.trim():td.innerText.trim());
+    if(i>=5 && cells.some(Boolean)) text+=cells.join(" | ")+"\n";
+  });
+  const blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url;a.download="AI-session-2-answers.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const r=document.getElementById("result");r.style.display="block";r.textContent="فایل پاسخ‌ها آماده شد. آن را برای معلمت ارسال کن.";
+}
+function clearAnswers(){
+  if(!confirm("همه پاسخ‌هایی که وارد کرده‌ای پاک شوند؟"))return;
+  document.querySelectorAll('input[type="text"],textarea').forEach(el=>el.value="");
+  document.querySelectorAll('input[type="radio"]').forEach(el=>el.checked=false);
+  document.getElementById("result").style.display="none";
+}
+</script>
+</body>
+</html>
